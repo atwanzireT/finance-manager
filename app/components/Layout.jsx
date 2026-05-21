@@ -24,8 +24,6 @@ import {
   Menu,
   Search,
   HelpCircle,
-  Moon,
-  Sun,
   CreditCard,
   Package,
   ShoppingCart,
@@ -33,18 +31,19 @@ import {
   Star,
   Plus,
   Loader2,
-  X
+  X,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export default function Layout({ children }) {
   const router = useRouter();
   const pathname = usePathname();
   const supabase = createClient();
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [user, setUser] = useState(null);
   const [userName, setUserName] = useState('');
   const [userRole, setUserRole] = useState('');
-  const [darkMode, setDarkMode] = useState(false);
   const [notifications, setNotifications] = useState([
     { id: 1, message: 'New salary approval pending', time: '5 min ago', read: false },
     { id: 2, message: 'Coffee payment processed', time: '1 hour ago', read: false },
@@ -53,6 +52,12 @@ export default function Layout({ children }) {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showSearchModal, setShowSearchModal] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'light';
+    const savedTheme = window.localStorage.getItem('theme');
+    if (savedTheme) return savedTheme;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
 
   useEffect(() => {
     const getUser = async () => {
@@ -72,11 +77,8 @@ export default function Layout({ children }) {
     };
     getUser();
 
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      setDarkMode(true);
-      document.documentElement.classList.add('dark');
-    }
+    // Theme setup
+    document.documentElement.classList.toggle('dark', theme === 'dark');
 
     // Ctrl+K shortcut
     const handleKeyDown = (e) => {
@@ -87,22 +89,19 @@ export default function Layout({ children }) {
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [router, supabase]);
+  }, [router, supabase, theme]);
+
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    localStorage.setItem('theme', nextTheme);
+    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+  };
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     router.push('/login');
-  };
-
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    if (!darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
   };
 
   const getUnreadCount = () => notifications.filter(n => !n.read).length;
@@ -113,6 +112,10 @@ export default function Layout({ children }) {
     { href: '/finance/suppliers', icon: Users, label: 'Suppliers' },
     { href: '/coffee-payments', icon: Coffee, label: 'Coffee Payments' },
     { href: '/supplier-payments', icon: Coffee, label: 'Supplier Payments' },
+    { href: '/finance/supplier-ledgers', icon: ScrollText, label: 'Supplier Ledgers' },
+    { href: '/finance/supplier-advances', icon: Wallet, label: 'Supplier Advances' },
+    { href: '/finance/supplier-statements', icon: FileText, label: 'Supplier Statements' },
+    { href: '/finance/reconciliation', icon: ClipboardList, label: 'Reconciliation' },
     { href: '/sales', icon: ShoppingCart, label: 'Sales' },
     { href: '/requisitions', icon: ClipboardList, label: 'Requisitions' },
     { href: '/cash-movements', icon: Wallet, label: 'Cash Movements' },
@@ -123,10 +126,19 @@ export default function Layout({ children }) {
   ];
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-gray-900">
+      {/* Mobile backdrop */}
+      {sidebarOpen && (
+        <button
+          aria-label="Close sidebar"
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm lg:hidden"
+        />
+      )}
+
       {/* Sidebar */}
       <aside
-        className={`${sidebarOpen ? 'w-64' : 'w-20'} bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transition-all duration-300 flex flex-col shadow-lg`}
+        className={`${sidebarOpen ? 'translate-x-0 w-72 sm:w-64' : '-translate-x-full lg:translate-x-0 lg:w-20'} fixed lg:static inset-y-0 left-0 z-40 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transition-all duration-300 flex flex-col shadow-lg shrink-0`}
       >
         {/* Logo */}
         <div className={`h-16 flex items-center ${sidebarOpen ? 'justify-between px-4' : 'justify-center'} border-b border-gray-200 dark:border-gray-700`}>
@@ -138,12 +150,12 @@ export default function Layout({ children }) {
                 </div>
                 <span className="text-gray-900 dark:text-white font-semibold">FinanceERP</span>
               </div>
-              <button onClick={() => setSidebarOpen(false)} className="text-gray-400 hover:text-gray-600">
+              <button onClick={() => setSidebarOpen(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                 <ChevronLeft size={18} />
               </button>
             </>
           ) : (
-            <button onClick={() => setSidebarOpen(true)} className="text-gray-400 hover:text-gray-600">
+            <button onClick={() => setSidebarOpen(true)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
               <ChevronRight size={18} />
             </button>
           )}
@@ -158,6 +170,7 @@ export default function Layout({ children }) {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => { if (window.innerWidth < 1024) setSidebarOpen(false); }}
                 className={`
                   flex items-center ${sidebarOpen ? 'px-4' : 'justify-center'} py-2.5 mx-2 rounded-lg transition-all
                   ${isActive
@@ -196,9 +209,9 @@ export default function Layout({ children }) {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {/* Topbar */}
-        <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 h-16 flex items-center justify-between px-6 shadow-sm">
+        <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 h-16 flex items-center justify-between gap-3 px-3 sm:px-4 lg:px-6 shadow-sm">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -207,27 +220,32 @@ export default function Layout({ children }) {
               <Menu size={20} />
             </button>
             <div>
-              <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+              <h1 className="text-base sm:text-xl font-semibold text-gray-900 dark:text-white truncate">
                 {menuItems.find(item => item.href === pathname)?.label || 'Dashboard'}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             {/* Search */}
             <button
               onClick={() => setShowSearchModal(true)}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
             >
-              <Search size={20} className="text-gray-500" />
+              <Search size={20} className="text-gray-500 dark:text-gray-300" />
             </button>
 
-            {/* Dark Mode */}
+            {/* Theme Toggle */}
             <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
+              onClick={toggleTheme}
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+              {theme === 'dark' ? (
+                <Sun size={20} className="text-amber-400" />
+              ) : (
+                <Moon size={20} className="text-gray-500" />
+              )}
             </button>
 
             {/* Notifications */}
@@ -286,7 +304,7 @@ export default function Layout({ children }) {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-auto p-6">
+        <main className="flex-1 min-w-0 overflow-auto p-3 sm:p-4 lg:p-6 bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors">
           {children}
         </main>
       </div>
@@ -302,13 +320,16 @@ export default function Layout({ children }) {
 // Search Modal Component
 function SearchModal({ onClose }) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [results, setResults] = useState([]);
   const router = useRouter();
 
   const searchItems = [
     { title: 'Dashboard', path: '/dashboard' },
     { title: 'Coffee Payments', path: '/coffee-payments' },
     { title: 'Suppliers', path: '/finance/suppliers' },
+    { title: 'Supplier Ledgers', path: '/finance/supplier-ledgers' },
+    { title: 'Supplier Advances', path: '/finance/supplier-advances' },
+    { title: 'Supplier Statements', path: '/finance/supplier-statements' },
+    { title: 'Finance Reconciliation', path: '/finance/reconciliation' },
     { title: 'Inventory', path: '/inventory' },
     { title: 'Sales', path: '/sales' },
     { title: 'Salaries', path: '/salaries' },
@@ -326,16 +347,11 @@ function SearchModal({ onClose }) {
     return () => document.removeEventListener('keydown', handleEsc);
   }, [onClose]);
 
-  useEffect(() => {
-    if (searchQuery.length > 0) {
-      const filtered = searchItems.filter(item =>
+  const results = searchQuery.length > 0
+    ? searchItems.filter(item =>
         item.title.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-      setResults(filtered);
-    } else {
-      setResults([]);
-    }
-  }, [searchQuery]);
+      )
+    : [];
 
   const handleSelect = (path) => {
     router.push(path);

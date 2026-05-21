@@ -354,7 +354,7 @@ export default function ApprovalsPage() {
             {/* Stats Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <div className="bg-gradient-to-r from-purple-50 to-purple-100/50 rounded-xl border border-purple-200 p-4">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start sm:items-center justify-between gap-3">
                         <div>
                             <p className="text-xs text-purple-600 uppercase font-medium">Total Pending</p>
                             <p className="text-2xl font-bold text-purple-700 mt-1">{stats.total}</p>
@@ -366,7 +366,7 @@ export default function ApprovalsPage() {
                 </div>
 
                 <div className="bg-gradient-to-r from-orange-50 to-orange-100/50 rounded-xl border border-orange-200 p-4">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start sm:items-center justify-between gap-3">
                         <div>
                             <p className="text-xs text-orange-600 uppercase font-medium">Requisitions</p>
                             <p className="text-2xl font-bold text-orange-700 mt-1">{stats.requisitions}</p>
@@ -378,7 +378,7 @@ export default function ApprovalsPage() {
                 </div>
 
                 <div className="bg-gradient-to-r from-amber-50 to-amber-100/50 rounded-xl border border-amber-200 p-4">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start sm:items-center justify-between gap-3">
                         <div>
                             <p className="text-xs text-amber-600 uppercase font-medium">Coffee Payments</p>
                             <p className="text-2xl font-bold text-amber-700 mt-1">{stats.coffeeLots}</p>
@@ -390,7 +390,7 @@ export default function ApprovalsPage() {
                 </div>
 
                 <div className="bg-gradient-to-r from-green-50 to-green-100/50 rounded-xl border border-green-200 p-4">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-start sm:items-center justify-between gap-3">
                         <div>
                             <p className="text-xs text-green-600 uppercase font-medium">Salary Payments</p>
                             <p className="text-2xl font-bold text-green-700 mt-1">{stats.salaries}</p>
@@ -433,8 +433,8 @@ export default function ApprovalsPage() {
 
             {/* Filters */}
             <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6">
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                    <div className="flex items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <Filter size={18} className="text-gray-400" />
                         <select
                             value={filterType}
@@ -475,7 +475,7 @@ export default function ApprovalsPage() {
                     </div>
                 ) : (
                     filteredItems().map((item, idx) => (
-                        <div key={idx} className="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-shadow">
+                        <div key={idx} className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 hover:shadow-md transition-shadow">
                             <div className="flex items-start justify-between">
                                 <div className="flex items-start gap-4">
                                     <div className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -648,7 +648,7 @@ function ApproveModal({ item, userRole, onClose, onApprove, onReject, processing
                     </div>
 
                     {/* Action Selection */}
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-3">
                         <button
                             onClick={() => setAction('approve')}
                             className={`flex-1 py-2.5 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${action === 'approve'

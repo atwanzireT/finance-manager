@@ -337,11 +337,11 @@ export default function SalesPage() {
     const totalPages = Math.ceil(currentData.length / itemsPerPage);
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="min-h-screen modern-page-shell">
+            <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 lg:py-8">
                 {/* Header */}
                 <div className="mb-8 animate-in slide-in-from-top duration-500">
-                    <div className="flex items-center justify-between flex-wrap gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <div className="flex items-center gap-3 mb-2">
                                 <div className="p-3 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl shadow-lg">
@@ -358,7 +358,7 @@ export default function SalesPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap gap-3">
                             <div className="flex bg-white border border-gray-200 rounded-xl p-1 shadow-sm">
                                 <button
                                     onClick={() => {
@@ -403,11 +403,11 @@ export default function SalesPage() {
                 </div>
 
                 {/* Stats Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
                     <div className="group relative overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/10 to-transparent rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Inventory</p>
                                     <p className="text-2xl font-bold text-gray-900 mt-2">{stats.total_inventory.toLocaleString()} <span className="text-sm font-normal">kg</span></p>
@@ -434,8 +434,8 @@ export default function SalesPage() {
 
                     <div className="group relative overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-transparent rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Sold</p>
                                     <p className="text-2xl font-bold text-blue-600 mt-2">{stats.total_sold.toLocaleString()} <span className="text-sm font-normal">kg</span></p>
@@ -454,8 +454,8 @@ export default function SalesPage() {
 
                     <div className="group relative overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/10 to-transparent rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Revenue</p>
                                     <p className="text-xl font-bold text-purple-600 mt-2">{formatUGX(stats.total_revenue)}</p>
@@ -474,8 +474,8 @@ export default function SalesPage() {
 
                     <div className="group relative overflow-hidden bg-gradient-to-br from-emerald-600 to-teal-600 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-emerald-100 uppercase tracking-wider">Turnover Rate</p>
                                     <p className="text-3xl font-bold text-white mt-2">
@@ -509,7 +509,7 @@ export default function SalesPage() {
                 {/* Filters Bar */}
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm mb-6 overflow-hidden">
                     <div className="p-4">
-                        <div className="flex items-center justify-between flex-wrap gap-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setShowFilters(!showFilters)}
@@ -534,7 +534,7 @@ export default function SalesPage() {
                                     </button>
                                 </div>
                             </div>
-                            <div className="relative flex-1 max-w-md">
+                            <div className="relative w-full sm:flex-1 sm:max-w-md">
                                 <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                                 <input
                                     type="text"
@@ -552,7 +552,7 @@ export default function SalesPage() {
                                     fetchInventoryData();
                                     fetchSalesData();
                                 }}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
                             >
                                 <RefreshCw size={16} className="group-hover:rotate-180 transition-transform duration-500" />
                                 Refresh
@@ -596,7 +596,7 @@ export default function SalesPage() {
                 {/* Content Display - Inventory Table View (Sell button removed) */}
                 {filterType === 'inventory' && viewMode === 'table' && (
                     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden animate-in fade-in duration-500">
-                        <div className="overflow-x-auto">
+                        <div className="overflow-x-auto responsive-table">
                             <table className="w-full">
                                 <thead>
                                     <tr className="bg-gradient-to-r from-gray-50 to-slate-50 border-b border-gray-100">
@@ -737,7 +737,7 @@ export default function SalesPage() {
                                     <div key={batch.id} className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
                                         <div className="p-5">
                                             <div className="flex items-start justify-between mb-4">
-                                                <div className="flex items-center gap-3">
+                                                <div className="flex items-center gap-3 flex-wrap">
                                                     <div className="w-12 h-12 bg-gradient-to-br from-amber-100 to-orange-50 rounded-xl flex items-center justify-center">
                                                         <Coffee size={20} className="text-amber-600" />
                                                     </div>
@@ -799,7 +799,7 @@ export default function SalesPage() {
                 {/* Sales Table View */}
                 {filterType === 'sales' && (
                     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden animate-in fade-in duration-500">
-                        <div className="overflow-x-auto">
+                        <div className="overflow-x-auto responsive-table">
                             <table className="w-full">
                                 <thead>
                                     <tr className="bg-gradient-to-r from-gray-50 to-slate-50 border-b border-gray-100">
@@ -953,7 +953,7 @@ export default function SalesPage() {
 function Pagination({ currentPage, totalPages, totalItems, itemsPerPage, onPageChange }) {
     return (
         <div className="px-6 py-4 border-t border-gray-100 bg-gradient-to-r from-gray-50 to-slate-50">
-            <div className="flex items-center justify-between flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="text-sm text-gray-500">
                     Showing {Math.min(totalItems, (currentPage - 1) * itemsPerPage + 1)} to {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems} items
                 </div>
@@ -1039,7 +1039,7 @@ function SaleModal({ batch, inventoryBatches, onClose, onSubmit, processing, for
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-in zoom-in duration-300" onClick={(e) => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl">
                             <ShoppingCart size={18} className="text-white" />
                         </div>
@@ -1229,7 +1229,7 @@ function SaleDetailsModal({ sale, onClose, formatUGX, formatDate, getPaymentMeth
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-in zoom-in duration-300" onClick={(e) => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl">
                             <Receipt size={18} className="text-white" />
                         </div>

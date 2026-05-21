@@ -394,11 +394,11 @@ export default function SuppliersPage() {
     const origins = ['all', ...new Set(suppliers.map(s => s.origin).filter(Boolean))];
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="min-h-screen modern-page-shell">
+            <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 lg:py-8">
                 {/* Header */}
                 <div className="mb-8">
-                    <div className="flex items-center justify-between flex-wrap gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <div className="flex items-center gap-3 mb-2">
                                 <div className="p-2.5 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl shadow-lg">
@@ -412,7 +412,7 @@ export default function SuppliersPage() {
                         </div>
                         <button
                             onClick={() => setShowSupplierModal(true)}
-                            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-xl text-sm font-medium hover:from-emerald-700 hover:to-emerald-800 transition-all shadow-md"
+                            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-xl text-sm font-medium hover:from-emerald-700 hover:to-emerald-800 transition-all shadow-md"
                         >
                             <Plus size={16} />
                             Add Supplier
@@ -421,11 +421,11 @@ export default function SuppliersPage() {
                 </div>
 
                 {/* Stats Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
                     <div className="group relative overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/5 to-transparent rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Suppliers</p>
                                     <p className="text-3xl font-bold text-gray-900 mt-2">{stats.total_suppliers}</p>
@@ -443,8 +443,8 @@ export default function SuppliersPage() {
 
                     <div className="group relative overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Advances</p>
                                     <p className="text-xl font-bold text-blue-600 mt-2">{formatUGX(stats.total_advances)}</p>
@@ -462,8 +462,8 @@ export default function SuppliersPage() {
 
                     <div className="group relative overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-200">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-amber-500/5 to-transparent rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Outstanding</p>
                                     <p className="text-xl font-bold text-amber-600 mt-2">{formatUGX(stats.total_outstanding)}</p>
@@ -481,8 +481,8 @@ export default function SuppliersPage() {
 
                     <div className="group relative overflow-hidden bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl shadow-lg">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10"></div>
-                        <div className="relative p-5">
-                            <div className="flex items-center justify-between">
+                        <div className="relative p-4 sm:p-5">
+                            <div className="flex items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-medium text-emerald-100 uppercase tracking-wider">Total Paid</p>
                                     <p className="text-xl font-bold text-white mt-2">{formatUGX(stats.total_paid)}</p>
@@ -502,8 +502,8 @@ export default function SuppliersPage() {
                 {/* Filters Bar */}
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm mb-6 overflow-hidden">
                     <div className="p-4">
-                        <div className="flex items-center justify-between flex-wrap gap-3">
-                            <div className="relative flex-1 max-w-md">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div className="relative w-full sm:flex-1 sm:max-w-md">
                                 <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                                 <input
                                     type="text"
@@ -532,7 +532,7 @@ export default function SuppliersPage() {
                             </select>
                             <button
                                 onClick={() => fetchSuppliers()}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
                             >
                                 <RefreshCw size={16} />
                                 Refresh
@@ -543,7 +543,7 @@ export default function SuppliersPage() {
 
                 {/* Suppliers Table */}
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto responsive-table">
                         <table className="w-full">
                             <thead>
                                 <tr className="bg-gray-50/80 border-b border-gray-100">
@@ -579,7 +579,7 @@ export default function SuppliersPage() {
                                     currentItems.map((supplier) => (
                                         <tr key={supplier.id} className="hover:bg-gray-50/50 transition-colors duration-150 group">
                                             <td className="px-6 py-4">
-                                                <div className="flex items-center gap-3">
+                                                <div className="flex items-center gap-3 flex-wrap">
                                                     <div className="w-10 h-10 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-xl flex items-center justify-center">
                                                         <User size={18} className="text-emerald-700" />
                                                     </div>
@@ -678,7 +678,7 @@ export default function SuppliersPage() {
                     {/* Pagination */}
                     {!loading && finalFilteredSuppliers.length > 0 && (
                         <div className="px-6 py-4 border-t border-gray-100 bg-gray-50/50">
-                            <div className="flex items-center justify-between flex-wrap gap-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                 <div className="text-sm text-gray-500">
                                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, finalFilteredSuppliers.length)} of {finalFilteredSuppliers.length} suppliers
                                 </div>
@@ -812,7 +812,7 @@ function SupplierModal({ onClose, onSubmit, processing, formatUGX }) {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl">
                             <Plus size={18} className="text-white" />
                         </div>
@@ -983,7 +983,7 @@ function EditSupplierModal({ supplier, onClose, onSubmit, processing, formatUGX 
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl">
                             <Edit size={18} className="text-white" />
                         </div>
@@ -1123,7 +1123,7 @@ function AdvanceModal({ supplier, onClose, onSubmit, processing, formatUGX }) {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl" onClick={(e) => e.stopPropagation()}>
                 <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl">
                             <HandCoins size={18} className="text-white" />
                         </div>
@@ -1200,7 +1200,7 @@ function SupplierDetailsModal({ supplier, advances, paymentHistory, coffeeHistor
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl">
                             <User size={18} className="text-white" />
                         </div>
@@ -1215,7 +1215,7 @@ function SupplierDetailsModal({ supplier, advances, paymentHistory, coffeeHistor
                 </div>
 
                 {/* Summary Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-6 bg-gray-50/50 border-b border-gray-100">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 sm:p-5 lg:p-6 bg-gray-50/50 border-b border-gray-100">
                     <div className="bg-white rounded-xl p-3">
                         <p className="text-xs text-gray-500">Total Coffee Delivered</p>
                         <p className="text-lg font-bold text-amber-600">{totalCoffeeQuantity.toLocaleString()} kg</p>
@@ -1615,7 +1615,7 @@ function CoffeeHistoryModal({ supplier, coffeeHistory, onClose, formatUGX, forma
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl">
                             <Coffee size={18} className="text-white" />
                         </div>
@@ -1630,7 +1630,7 @@ function CoffeeHistoryModal({ supplier, coffeeHistory, onClose, formatUGX, forma
                 </div>
 
                 {/* Summary */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 bg-gray-50/50 border-b border-gray-100">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-5 lg:p-6 bg-gray-50/50 border-b border-gray-100">
                     <div className="bg-white rounded-xl p-3 text-center">
                         <p className="text-xs text-gray-500">Total Deliveries</p>
                         <p className="text-2xl font-bold text-gray-900">{coffeeHistory.length}</p>
@@ -1739,7 +1739,7 @@ function PaymentHistoryModal({ supplier, payments, onClose, formatUGX, formatDat
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl">
                             <History size={18} className="text-white" />
                         </div>

@@ -559,8 +559,8 @@ export default function CoffeePaymentsPage() {
     );
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="min-h-screen modern-page-shell">
+            <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 lg:py-8">
                 {/* Header */}
                 <div className="mb-8">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -575,7 +575,7 @@ export default function CoffeePaymentsPage() {
                         </div>
                         <button 
                             onClick={fetchData}
-                            className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
+                            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
                         >
                             <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
                             Refresh
@@ -586,7 +586,7 @@ export default function CoffeePaymentsPage() {
                 {/* Error Alert */}
                 {error && (
                     <div className="mb-6 bg-red-50 border border-red-200 rounded-xl p-4">
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 flex-wrap">
                             <AlertCircle size={20} className="text-red-600" />
                             <div className="flex-1">
                                 <p className="font-medium text-red-800">Error Loading Data</p>
@@ -600,8 +600,8 @@ export default function CoffeePaymentsPage() {
                 )}
 
                 {/* Stats Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div className="bg-white rounded-2xl shadow-sm p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
+                    <div className="modern-card p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-emerald-100 rounded-xl">
                                 <Package size={20} className="text-emerald-600" />
@@ -612,7 +612,7 @@ export default function CoffeePaymentsPage() {
                         <p className="text-xs text-gray-400 mt-1">{stats.paidCount} paid, {stats.pending} pending</p>
                     </div>
 
-                    <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="modern-card p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-amber-100 rounded-xl">
                                 <Clock size={20} className="text-amber-600" />
@@ -622,7 +622,7 @@ export default function CoffeePaymentsPage() {
                         <p className="text-2xl font-bold text-amber-600">{stats.pending}</p>
                     </div>
 
-                    <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="modern-card p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-blue-100 rounded-xl">
                                 <Wallet size={20} className="text-blue-600" />
@@ -632,7 +632,7 @@ export default function CoffeePaymentsPage() {
                         <p className="text-xl font-bold text-gray-900">{formatUGX(stats.totalAmount)}</p>
                     </div>
 
-                    <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl shadow-lg p-6">
+                    <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl shadow-lg p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-white/20 rounded-xl">
                                 <Banknote size={20} className="text-white" />
@@ -644,7 +644,7 @@ export default function CoffeePaymentsPage() {
                 </div>
 
                 {/* Filters Bar */}
-                <div className="bg-white rounded-2xl shadow-sm mb-6 overflow-hidden">
+                <div className="modern-card mb-6 overflow-hidden">
                     <div className="p-5 border-b border-gray-100">
                         <div className="flex flex-col lg:flex-row lg:items-center gap-4">
                             <div className="relative flex-1">
@@ -659,7 +659,7 @@ export default function CoffeePaymentsPage() {
                             </div>
                             <button 
                                 onClick={() => setShowFilters(!showFilters)} 
-                                className="flex items-center gap-2 px-4 py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50"
                             >
                                 <Filter size={18} />
                                 Filters
@@ -703,7 +703,7 @@ export default function CoffeePaymentsPage() {
                 </div>
 
                 {/* Table */}
-                <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div className="modern-card overflow-hidden">
                     {loading ? (
                         <div className="text-center py-12">
                             <Loader2 size={48} className="animate-spin mx-auto text-emerald-500 mb-4" />
@@ -716,7 +716,7 @@ export default function CoffeePaymentsPage() {
                         </div>
                     ) : (
                         <>
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto responsive-table">
                                 <table className="w-full">
                                     <thead className="bg-gray-50 border-b border-gray-100">
                                         <tr>
@@ -738,7 +738,7 @@ export default function CoffeePaymentsPage() {
                                         {paginatedLots.map((lot) => (
                                             <tr key={lot.id} className="hover:bg-gray-50 transition-colors">
                                                 <td className="px-6 py-4">
-                                                    <div className="flex items-center gap-3">
+                                                    <div className="flex items-center gap-3 flex-wrap">
                                                         <div className="w-10 h-10 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-xl flex items-center justify-center">
                                                             <User size={18} className="text-emerald-700" />
                                                         </div>
@@ -947,7 +947,7 @@ function PaymentModal({ lot, supplier, cashBalance, onClose, onSubmit, formatUGX
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl">
                             <Send size={20} className="text-white" />
                         </div>
@@ -1116,7 +1116,7 @@ function PaymentModal({ lot, supplier, cashBalance, onClose, onSubmit, formatUGX
                     </div>
                     
                     {/* Net Payment */}
-                    <div className={`rounded-xl p-5 ${hasSufficientCash ? 'bg-gradient-to-r from-emerald-600 to-emerald-700' : 'bg-gradient-to-r from-red-600 to-red-700'} text-white`}>
+                    <div className={`rounded-xl p-4 sm:p-5 ${hasSufficientCash ? 'bg-gradient-to-r from-emerald-600 to-emerald-700' : 'bg-gradient-to-r from-red-600 to-red-700'} text-white`}>
                         <p className="text-sm opacity-90">Net Payment Amount</p>
                         <p className="text-2xl font-bold mt-1">{formatUGX(netPayment)}</p>
                         <p className="text-xs opacity-80 mt-1">Amount to be transferred</p>
@@ -1225,7 +1225,7 @@ function DetailsModal({ lot, supplier, onClose, formatUGX, formatDate, onEdit, o
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl">
                             <FileText size={20} className="text-white" />
                         </div>
@@ -1322,7 +1322,7 @@ function DetailsModal({ lot, supplier, onClose, formatUGX, formatDate, onEdit, o
                     )}
                     
                     {activeTab === 'financial' && (
-                        <div className="bg-emerald-50 rounded-xl p-6">
+                        <div className="bg-emerald-50 rounded-xl p-4 sm:p-5 lg:p-6">
                             <div className="space-y-3">
                                 <div className="flex justify-between">
                                     <span className="text-emerald-700">Quantity:</span>
@@ -1363,7 +1363,7 @@ function DetailsModal({ lot, supplier, onClose, formatUGX, formatDate, onEdit, o
                                     <div className="space-y-2">
                                         {lot.receipts.map(receipt => (
                                             <div key={receipt.id} className="bg-gray-50 rounded-xl p-3 flex justify-between items-center">
-                                                <div className="flex items-center gap-3">
+                                                <div className="flex items-center gap-3 flex-wrap">
                                                     <FileText size={20} className="text-gray-500" />
                                                     <div>
                                                         <p className="font-medium text-gray-900">{receipt.receipt_name}</p>
@@ -1409,7 +1409,7 @@ function EditModal({ lot, supplier, onClose, onSave, formatUGX, formatDate, proc
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl">
                             <Edit2 size={20} className="text-white" />
                         </div>

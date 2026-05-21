@@ -384,7 +384,7 @@ export default function ReportsPage() {
     <div className="space-y-6">
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-gray-500">Total Expenses</span>
             <DollarSign size={20} className="text-red-500" />
@@ -393,7 +393,7 @@ export default function ReportsPage() {
           <p className="text-xs text-gray-500 mt-1">Period: {formatDate(startDate)} - {formatDate(endDate)}</p>
         </div>
         
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-gray-500">Salaries</span>
             <Users size={20} className="text-blue-500" />
@@ -405,7 +405,7 @@ export default function ReportsPage() {
           </div>
         </div>
         
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-gray-500">Coffee Payments</span>
             <Coffee size={20} className="text-orange-500" />
@@ -417,7 +417,7 @@ export default function ReportsPage() {
           </div>
         </div>
         
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-gray-500">Net Cashflow</span>
             <TrendingUp size={20} className={summaryStats?.netCashflow >= 0 ? 'text-green-500' : 'text-red-500'} />
@@ -434,7 +434,7 @@ export default function ReportsPage() {
         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <h3 className="font-semibold text-gray-900 dark:text-white">Salary Payments</h3>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto responsive-table">
           <table className="w-full">
             <thead className="bg-gray-50 dark:bg-gray-900/50">
               <tr>
@@ -467,22 +467,22 @@ export default function ReportsPage() {
   const renderSalaryReport = () => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-5 text-white">
+        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-4 sm:p-5 text-white">
           <p className="text-sm opacity-90">Total Payroll</p>
           <p className="text-2xl font-bold mt-1">{formatCurrency(summaryStats?.total)}</p>
           <p className="text-xs opacity-80 mt-2">{summaryStats?.count} payments</p>
         </div>
-        <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-5 text-white">
+        <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-4 sm:p-5 text-white">
           <p className="text-sm opacity-90">Paid Amount</p>
           <p className="text-2xl font-bold mt-1">{formatCurrency(summaryStats?.paid)}</p>
           <p className="text-xs opacity-80 mt-2">Completed payments</p>
         </div>
-        <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-5 text-white">
+        <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-4 sm:p-5 text-white">
           <p className="text-sm opacity-90">Pending Amount</p>
           <p className="text-2xl font-bold mt-1">{formatCurrency(summaryStats?.pending)}</p>
           <p className="text-xs opacity-80 mt-2">Awaiting processing</p>
         </div>
-        <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-5 text-white">
+        <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-4 sm:p-5 text-white">
           <p className="text-sm opacity-90">Departments</p>
           <p className="text-2xl font-bold mt-1">{Object.keys(summaryStats?.byDepartment || {}).length}</p>
           <p className="text-xs opacity-80 mt-2">Active departments</p>
@@ -516,21 +516,21 @@ export default function ReportsPage() {
   const renderCoffeeReport = () => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Total Value</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(summaryStats?.totalValue)}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Total Quantity</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{summaryStats?.totalKg?.toLocaleString()} kg</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Average Price/kg</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">
             {formatCurrency((summaryStats?.totalValue || 0) / (summaryStats?.totalKg || 1))}
           </p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Lots Processed</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{summaryStats?.count}</p>
         </div>
@@ -540,7 +540,7 @@ export default function ReportsPage() {
         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <h3 className="font-semibold text-gray-900 dark:text-white">Coffee Lots Details</h3>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto responsive-table">
           <table className="w-full">
             <thead className="bg-gray-50 dark:bg-gray-900/50">
               <tr>
@@ -575,16 +575,16 @@ export default function ReportsPage() {
   const renderRequisitionsReport = () => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Total Requisitions</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{summaryStats?.count}</p>
           <p className="text-xs text-green-600 mt-1">{summaryStats?.approvedCount} approved</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Total Amount</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(summaryStats?.total)}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Approved Amount</p>
           <p className="text-2xl font-bold text-green-600">{formatCurrency(summaryStats?.approved)}</p>
           <p className="text-xs text-orange-500 mt-1">Pending: {formatCurrency(summaryStats?.pending)}</p>
@@ -596,20 +596,20 @@ export default function ReportsPage() {
   const renderAttendanceReport = () => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-green-50 dark:bg-green-900/20 rounded-xl p-5">
+        <div className="bg-green-50 dark:bg-green-900/20 rounded-xl p-4 sm:p-5">
           <p className="text-sm text-green-600 dark:text-green-400">Present</p>
           <p className="text-2xl font-bold text-green-700 dark:text-green-300">{summaryStats?.present}</p>
           <p className="text-xs text-green-500 mt-1">{summaryStats?.attendanceRate?.toFixed(1)}% rate</p>
         </div>
-        <div className="bg-red-50 dark:bg-red-900/20 rounded-xl p-5">
+        <div className="bg-red-50 dark:bg-red-900/20 rounded-xl p-4 sm:p-5">
           <p className="text-sm text-red-600 dark:text-red-400">Absent</p>
           <p className="text-2xl font-bold text-red-700 dark:text-red-300">{summaryStats?.absent}</p>
         </div>
-        <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-5">
+        <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-4 sm:p-5">
           <p className="text-sm text-yellow-600 dark:text-yellow-400">Late</p>
           <p className="text-2xl font-bold text-yellow-700 dark:text-yellow-300">{summaryStats?.late}</p>
         </div>
-        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-5">
+        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 sm:p-5">
           <p className="text-sm text-blue-600 dark:text-blue-400">Total Records</p>
           <p className="text-2xl font-bold text-blue-700 dark:text-blue-300">{summaryStats?.total}</p>
         </div>
@@ -620,19 +620,19 @@ export default function ReportsPage() {
   const renderTaxReport = () => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Gross Salary</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(summaryStats?.totalSalary)}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">PAYE (30%)</p>
           <p className="text-2xl font-bold text-red-600">{formatCurrency(summaryStats?.totalPaye)}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">NSSF (5%)</p>
           <p className="text-2xl font-bold text-orange-600">{formatCurrency(summaryStats?.totalNssf)}</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 border border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-500">Net Salary</p>
           <p className="text-2xl font-bold text-green-600">{formatCurrency(summaryStats?.netSalary)}</p>
         </div>
@@ -652,7 +652,7 @@ export default function ReportsPage() {
         <div className="flex gap-2">
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
           >
             <Filter size={18} />
             <span>Filters</span>
@@ -662,7 +662,7 @@ export default function ReportsPage() {
           <div className="relative">
             <button
               onClick={() => setShowExportMenu(!showExportMenu)}
-              className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all"
             >
               <Download size={18} />
               <span>Export</span>
@@ -696,7 +696,7 @@ export default function ReportsPage() {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 sm:p-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Report Type</label>

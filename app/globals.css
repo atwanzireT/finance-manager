@@ -1,5 +1,6 @@
 /* app/globals.css - Tailwind CSS v4 compatible */
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Custom theme variables */
 @theme {
@@ -221,4 +222,250 @@ body {
 .no-animations *::after {
   transition: none !important;
   animation: none !important;
+}
+
+
+/* Theme foundation */
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+@media print {
+  html.dark body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+}
+
+/* App-wide dark/light responsiveness for legacy dashboard pages */
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: #f8fafc;
+  color: #111827;
+}
+
+html.dark body {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* Make existing pages responsive without rewriting every component */
+html.dark .bg-white { background-color: #111827 !important; }
+html.dark .bg-gray-50 { background-color: #0f172a !important; }
+html.dark .bg-gray-100 { background-color: #1f2937 !important; }
+html.dark .bg-gray-200 { background-color: #374151 !important; }
+html.dark .bg-slate-50 { background-color: #0f172a !important; }
+html.dark .bg-slate-100 { background-color: #1f2937 !important; }
+html.dark .bg-slate-200 { background-color: #374151 !important; }
+html.dark .bg-stone-50 { background-color: #0f172a !important; }
+html.dark .bg-blue-50 { background-color: rgba(30, 64, 175, 0.25) !important; }
+html.dark .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.28) !important; }
+html.dark .bg-green-50 { background-color: rgba(20, 83, 45, 0.28) !important; }
+html.dark .bg-red-50 { background-color: rgba(127, 29, 29, 0.28) !important; }
+html.dark .bg-amber-50 { background-color: rgba(120, 53, 15, 0.28) !important; }
+html.dark .bg-yellow-50 { background-color: rgba(113, 63, 18, 0.28) !important; }
+html.dark .bg-purple-50 { background-color: rgba(88, 28, 135, 0.28) !important; }
+html.dark .bg-indigo-50 { background-color: rgba(49, 46, 129, 0.28) !important; }
+
+html.dark .text-gray-950,
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800 { color: #f9fafb !important; }
+
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .text-slate-700,
+html.dark .text-slate-600 { color: #d1d5db !important; }
+
+html.dark .text-gray-500,
+html.dark .text-gray-400,
+html.dark .text-slate-500,
+html.dark .text-slate-400 { color: #9ca3af !important; }
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 { border-color: #374151 !important; }
+
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #374151 !important; }
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #6b7280 !important; }
+
+html.dark table thead,
+html.dark .bg-gradient-to-r.from-gray-50,
+html.dark .bg-gradient-to-r.from-slate-50 { background: #1f2937 !important; }
+
+html.dark tr:hover,
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover,
+html.dark .hover\:bg-slate-50:hover { background-color: #1f2937 !important; }
+
+html.dark .shadow,
+html.dark .shadow-sm,
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-xl,
+html.dark .shadow-2xl {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .ring-gray-200,
+html.dark .ring-slate-200 { --tw-ring-color: #374151 !important; }
+
+/* Modern shared surfaces */
+.modern-page-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.10), transparent 30%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.10), transparent 28%),
+    #f8fafc;
+}
+
+html.dark .modern-page-shell {
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.12), transparent 32%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 30%),
+    #0f172a;
+}
+
+.modern-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(229, 231, 235, 0.90);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+  backdrop-filter: blur(12px);
+}
+
+html.dark .modern-card {
+  background: rgba(17, 24, 39, 0.88) !important;
+  border-color: rgba(55, 65, 81, 0.88) !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+@media print {
+  html.dark .bg-white,
+  html.dark .bg-gray-50,
+  html.dark .bg-slate-50,
+  html.dark body {
+    background: white !important;
+    color: black !important;
+  }
+
+  html.dark .text-gray-900,
+  html.dark .text-gray-800,
+  html.dark .text-gray-700,
+  html.dark .text-gray-600,
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-slate-700,
+  html.dark .text-slate-600 {
+    color: black !important;
+  }
+}
+
+/* Screen responsiveness upgrades */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Keep wide data tables usable on phones without breaking the layout */
+.overflow-x-auto,
+[class*="overflow-x-auto"] {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.overflow-x-auto table,
+[class*="overflow-x-auto"] table {
+  min-width: 720px;
+}
+
+@media (max-width: 640px) {
+  .overflow-x-auto table,
+  [class*="overflow-x-auto"] table {
+    min-width: 820px;
+  }
+
+  .modern-card {
+    border-radius: 0.875rem;
+  }
+
+  .modern-page-shell {
+    min-height: 100%;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+}
+
+/* Responsive print cleanup */
+@media print {
+  aside,
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .modern-page-shell,
+  .modern-card,
+  .bg-white,
+  .dark\:bg-gray-800,
+  .dark\:bg-gray-900 {
+    background: white !important;
+    box-shadow: none !important;
+  }
 }

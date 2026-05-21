@@ -451,8 +451,8 @@ export default function CashMovementsPage() {
 
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-8 max-w-md w-full text-center">
+      <div className="modern-page-shell min-h-screen flex items-center justify-center px-4">
+        <div className="modern-card p-4 sm:p-6 lg:p-8 max-w-md w-full text-center">
           <Shield className="mx-auto text-gray-400 mb-4" size={40} />
           <h1 className="text-xl font-semibold text-gray-900">Login required</h1>
           <p className="text-sm text-gray-500 mt-2">
@@ -464,7 +464,7 @@ export default function CashMovementsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="min-h-screen modern-page-shell">
       {toast.show && (
         <div className="fixed top-4 right-4 z-50 animate-slide-in">
           <div
@@ -474,7 +474,7 @@ export default function CashMovementsPage() {
                 : 'bg-red-50 border border-red-200'
             }`}
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               {toast.type === 'success' ? (
                 <CheckCircle className="text-green-500" size={20} />
               ) : (
@@ -488,9 +488,9 @@ export default function CashMovementsPage() {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 lg:py-8">
         <div className="mb-8">
-          <div className="flex items-center justify-between flex-wrap gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
                 Cash Movements
@@ -507,7 +507,7 @@ export default function CashMovementsPage() {
             <div className="flex gap-3 flex-wrap">
               <button
                 onClick={() => setShowDepositModal(true)}
-                className="flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-all shadow-md hover:shadow-lg"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-all shadow-md hover:shadow-lg"
               >
                 <ArrowUpCircle size={18} />
                 Record Deposit
@@ -515,7 +515,7 @@ export default function CashMovementsPage() {
 
               <button
                 onClick={exportToCSV}
-                className="flex items-center gap-2 px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
               >
                 <Download size={16} />
                 Export
@@ -526,7 +526,7 @@ export default function CashMovementsPage() {
                   await fetchTransactions();
                   await fetchCashBalance();
                 }}
-                className="flex items-center gap-2 px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
               >
                 <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
                 Refresh
@@ -535,9 +535,9 @@ export default function CashMovementsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-          <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-            <div className="flex items-center justify-between">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
+          <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 shadow-sm">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-medium text-gray-500 uppercase">Current Balance</p>
                 <p className="text-2xl font-bold text-gray-900 mt-1">
@@ -553,8 +553,8 @@ export default function CashMovementsPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-            <div className="flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 shadow-sm">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-medium text-gray-500 uppercase">Total Inflows</p>
                 <p className="text-xl font-bold text-emerald-600 mt-1">
@@ -568,8 +568,8 @@ export default function CashMovementsPage() {
             <p className="text-xs text-emerald-600 mt-3">Confirmed deposits</p>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-            <div className="flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 shadow-sm">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-medium text-gray-500 uppercase">Total Outflows</p>
                 <p className="text-xl font-bold text-red-600 mt-1">
@@ -583,8 +583,8 @@ export default function CashMovementsPage() {
             <p className="text-xs text-red-600 mt-3">Historical withdrawals/expenses</p>
           </div>
 
-          <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-5 shadow-lg">
-            <div className="flex items-center justify-between">
+          <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-4 sm:p-5 shadow-lg">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-medium text-blue-100 uppercase">Pending Confirmation</p>
                 <p className="text-2xl font-bold text-white mt-1">{stats.pending_count}</p>
@@ -599,8 +599,8 @@ export default function CashMovementsPage() {
 
         <div className="mb-8 bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-emerald-50 to-blue-50">
-            <div className="flex items-center justify-between flex-wrap gap-3">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <div className="p-2 rounded-lg bg-white border border-emerald-100">
                   <CheckCheck className="text-emerald-600" size={18} />
                 </div>
@@ -638,7 +638,7 @@ export default function CashMovementsPage() {
                   return (
                     <div
                       key={transaction.id}
-                      className="rounded-xl border border-gray-200 p-5 bg-white shadow-sm hover:shadow-md transition-shadow"
+                      className="rounded-xl border border-gray-200 p-4 sm:p-5 bg-white shadow-sm hover:shadow-md transition-shadow"
                     >
                       <div className="flex items-start gap-3">
                         <div className={`p-3 rounded-xl bg-emerald-50`}>
@@ -688,7 +688,7 @@ export default function CashMovementsPage() {
                             <button
                               onClick={() => handleConfirmTransaction(transaction)}
                               disabled={processing && approvingId === transaction.id}
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               {processing && approvingId === transaction.id ? (
                                 <Loader2 size={16} className="animate-spin" />
@@ -701,7 +701,7 @@ export default function CashMovementsPage() {
                             <button
                               onClick={() => handleRejectTransaction(transaction)}
                               disabled={processing && approvingId === transaction.id}
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               {processing && approvingId === transaction.id ? (
                                 <Loader2 size={16} className="animate-spin" />
@@ -716,7 +716,7 @@ export default function CashMovementsPage() {
                                 setSelectedTransaction(transaction);
                                 setShowDetailsModal(true);
                               }}
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50"
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50"
                             >
                               <Eye size={16} />
                               View Details
@@ -734,7 +734,7 @@ export default function CashMovementsPage() {
 
         <div className="bg-white rounded-lg border border-gray-200 shadow-sm mb-6">
           <div className="p-4 border-b border-gray-100">
-            <div className="flex items-center justify-between flex-wrap gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <button
                 onClick={() => setShowFilters(!showFilters)}
                 className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900"
@@ -747,7 +747,7 @@ export default function CashMovementsPage() {
                 />
               </button>
 
-              <div className="relative flex-1 max-w-md">
+              <div className="relative w-full sm:flex-1 sm:max-w-md">
                 <Search
                   size={16}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
@@ -814,7 +814,7 @@ export default function CashMovementsPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto responsive-table">
             <table className="w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
@@ -977,7 +977,7 @@ export default function CashMovementsPage() {
 
           {!loading && filteredTransactions.length > 0 && (
             <div className="px-6 py-4 border-t border-gray-100 bg-gray-50">
-              <div className="flex items-center justify-between flex-wrap gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <p className="text-sm text-gray-500">
                   Showing {Math.min(filteredTransactions.length, (currentPage - 1) * itemsPerPage + 1)} to{' '}
                   {Math.min(currentPage * itemsPerPage, filteredTransactions.length)} of{' '}
@@ -1021,7 +1021,7 @@ export default function CashMovementsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-gray-100">
-              <div className="flex items-center justify-between">
+              <div className="flex items-start sm:items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold text-gray-900">Record Cash Deposit</h3>
                 <button
                   onClick={() => setShowDepositModal(false)}
@@ -1108,7 +1108,7 @@ export default function CashMovementsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-gray-100">
-              <div className="flex items-center justify-between">
+              <div className="flex items-start sm:items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold text-gray-900">Transaction Details</h3>
                 <button
                   onClick={() => setShowDetailsModal(false)}

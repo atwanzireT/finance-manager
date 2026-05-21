@@ -420,7 +420,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Section with Refresh Button */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-start sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-3xl font-bold text-gray-900">
             Good {getGreeting()}, {userName}! 👋
@@ -432,7 +432,7 @@ export default function DashboardPage() {
         <button
           onClick={handleRefresh}
           disabled={refreshing}
-          className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all disabled:opacity-50"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all disabled:opacity-50"
         >
           <RefreshCw size={18} className={`${refreshing ? 'animate-spin' : ''}`} />
           <span className="text-sm">Refresh</span>
@@ -441,7 +441,7 @@ export default function DashboardPage() {
 
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <AlertCircle className="text-red-600" size={20} />
             <p className="text-red-600">{error}</p>
           </div>
@@ -449,9 +449,9 @@ export default function DashboardPage() {
       )}
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
         {/* Employees Card */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 lg:p-6 hover:shadow-lg transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
               <Users size={24} className="text-blue-600" />
@@ -478,7 +478,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Salaries Card */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 lg:p-6 hover:shadow-lg transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
               <Wallet size={24} className="text-green-600" />
@@ -507,7 +507,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Coffee Card */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 lg:p-6 hover:shadow-lg transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
               <Coffee size={24} className="text-orange-600" />
@@ -528,7 +528,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Requisitions Card */}
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 lg:p-6 hover:shadow-lg transition-shadow">
           <div className="flex items-center justify-between mb-4">
             <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
               <FileText size={24} className="text-purple-600" />
@@ -560,7 +560,7 @@ export default function DashboardPage() {
           <div className="divide-y divide-gray-100 max-h-[400px] overflow-y-auto">
             {recentActivities.slice(0, 6).map((activity) => (
               <div key={activity.id} className="px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 flex-wrap">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                     activity.type === 'requisition' ? 'bg-purple-100' : 'bg-orange-100'
                   }`}>
@@ -679,7 +679,7 @@ export default function DashboardPage() {
           <div className="px-6 py-4 border-b border-gray-200">
             <h3 className="font-semibold text-gray-900">Recent Salary Payments</h3>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto responsive-table">
             <table className="w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
@@ -728,7 +728,7 @@ export default function DashboardPage() {
           </div>
           <div className="p-6 space-y-6">
             <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center">
                   <Target size={18} className="text-white" />
                 </div>
@@ -744,7 +744,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-orange-100 rounded-xl">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center">
                   <Zap size={18} className="text-white" />
                 </div>
@@ -760,7 +760,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-purple-100 rounded-xl">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <div className="w-10 h-10 bg-purple-500 rounded-xl flex items-center justify-center">
                   <Award size={18} className="text-white" />
                 </div>
@@ -783,7 +783,7 @@ export default function DashboardPage() {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setShowApprovalModal(false)}>
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
                 <div className="p-2 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl">
                   <FileText size={18} className="text-white" />
                 </div>

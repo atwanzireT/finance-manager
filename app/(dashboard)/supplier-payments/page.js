@@ -720,8 +720,8 @@ export default function SupplierPaymentsPage() {
     );
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="min-h-screen modern-page-shell">
+            <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 lg:py-8">
                 {/* Header */}
                 <div className="mb-8">
                     <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -734,17 +734,17 @@ export default function SupplierPaymentsPage() {
                                 <p className="text-sm text-gray-500 mt-1">Track and manage all supplier payment transactions</p>
                             </div>
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap gap-3">
                             <button
                                 onClick={exportPayments}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
                             >
                                 <Download size={18} />
                                 <span className="hidden sm:inline">Export</span>
                             </button>
                             <button
                                 onClick={fetchPayments}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
                             >
                                 <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
                                 <span className="hidden sm:inline">Refresh</span>
@@ -754,8 +754,8 @@ export default function SupplierPaymentsPage() {
                 </div>
 
                 {/* Stats Cards - Same as before */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div className="bg-white rounded-2xl shadow-sm p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-8">
+                    <div className="modern-card p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-blue-100 rounded-xl">
                                 <Receipt size={20} className="text-blue-600" />
@@ -766,7 +766,7 @@ export default function SupplierPaymentsPage() {
                         <p className="text-xs text-gray-400 mt-1">Transactions recorded</p>
                     </div>
 
-                    <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="modern-card p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-emerald-100 rounded-xl">
                                 <Wallet size={20} className="text-emerald-600" />
@@ -777,7 +777,7 @@ export default function SupplierPaymentsPage() {
                         <p className="text-xs text-gray-400 mt-1">Disbursed to suppliers</p>
                     </div>
 
-                    <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="modern-card p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-purple-100 rounded-xl">
                                 <TrendingUp size={20} className="text-purple-600" />
@@ -788,7 +788,7 @@ export default function SupplierPaymentsPage() {
                         <p className="text-xs text-gray-400 mt-1">Per transaction</p>
                     </div>
 
-                    <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg p-6">
+                    <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg p-4 sm:p-5 lg:p-6">
                         <div className="flex items-center justify-between mb-3">
                             <div className="p-3 bg-white/20 rounded-xl">
                                 <PieChart size={20} className="text-white" />
@@ -806,7 +806,7 @@ export default function SupplierPaymentsPage() {
                 {Object.keys(stats.method_breakdown).length > 0 && (
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
                         {Object.entries(stats.method_breakdown).map(([method, amount]) => (
-                            <div key={method} className="bg-white rounded-xl shadow-sm p-4">
+                            <div key={method} className="modern-card p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                     {getPaymentMethodIcon(method)}
                                     <span className="text-sm font-medium text-gray-700">{getPaymentMethodLabel(method)}</span>
@@ -821,7 +821,7 @@ export default function SupplierPaymentsPage() {
                 )}
 
                 {/* Filters Bar */}
-                <div className="bg-white rounded-2xl shadow-sm mb-6 overflow-hidden">
+                <div className="modern-card mb-6 overflow-hidden">
                     <div className="p-5 border-b border-gray-100">
                         <div className="flex flex-col lg:flex-row lg:items-center gap-4">
                             <div className="relative flex-1">
@@ -834,10 +834,10 @@ export default function SupplierPaymentsPage() {
                                     className="w-full pl-11 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 />
                             </div>
-                            <div className="flex gap-3">
+                            <div className="flex flex-wrap gap-3">
                                 <button
                                     onClick={() => setShowFilters(!showFilters)}
-                                    className="flex items-center gap-2 px-4 py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all"
+                                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 rounded-xl hover:bg-gray-50 transition-all"
                                 >
                                     <Filter size={18} />
                                     <span className="font-medium">Filters</span>
@@ -852,7 +852,7 @@ export default function SupplierPaymentsPage() {
                                             setDateRange({ start: '', end: '' });
                                             setSearchTerm('');
                                         }}
-                                        className="flex items-center gap-2 px-4 py-2.5 text-red-600 hover:bg-red-50 rounded-xl transition-all"
+                                        className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 text-red-600 hover:bg-red-50 rounded-xl transition-all"
                                     >
                                         <FilterX size={18} />
                                         <span className="font-medium">Clear</span>
@@ -935,7 +935,7 @@ export default function SupplierPaymentsPage() {
                 </div>
 
                 {/* Table */}
-                <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div className="modern-card overflow-hidden">
                     {loading ? (
                         <div className="text-center py-12">
                             <Loader2 size={48} className="animate-spin mx-auto text-blue-500 mb-4" />
@@ -949,7 +949,7 @@ export default function SupplierPaymentsPage() {
                         </div>
                     ) : (
                         <>
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto responsive-table">
                                 <table className="w-full">
                                     <thead className="bg-gray-50 border-b border-gray-100">
                                         <tr>
@@ -979,7 +979,7 @@ export default function SupplierPaymentsPage() {
                                                     <p className="text-xs text-gray-500 mt-1">{formatDateTime(payment.created_at)}</p>
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <div className="flex items-center gap-3">
+                                                    <div className="flex items-center gap-3 flex-wrap">
                                                         <div className="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl flex items-center justify-center">
                                                             <User size={18} className="text-blue-700" />
                                                         </div>
@@ -1171,7 +1171,7 @@ function PaymentDetailsModal({ payment, supplier, lot, onClose, formatUGX, forma
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()}>
                 <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                         <div className="p-2 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl">
                             <Receipt size={20} className="text-white" />
                         </div>
@@ -1276,7 +1276,7 @@ function PaymentDetailsModal({ payment, supplier, lot, onClose, formatUGX, forma
                                 </div>
                             </div>
 
-                            <div className={`rounded-xl p-5 ${voided ? 'bg-gray-100' : 'bg-emerald-50'}`}>
+                            <div className={`rounded-xl p-4 sm:p-5 ${voided ? 'bg-gray-100' : 'bg-emerald-50'}`}>
                                 <div className="space-y-3">
                                     <div className="flex justify-between">
                                         <span className="text-gray-600">Gross Payable:</span>
@@ -1334,7 +1334,7 @@ function PaymentDetailsModal({ payment, supplier, lot, onClose, formatUGX, forma
 
                     {activeTab === 'supplier' && supplier && (
                         <div className="space-y-4">
-                            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-5">
+                            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 sm:p-5">
                                 <div className="flex items-center gap-4 mb-4">
                                     <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
                                         <User size={32} className="text-white" />
@@ -1377,7 +1377,7 @@ function PaymentDetailsModal({ payment, supplier, lot, onClose, formatUGX, forma
 
                     {activeTab === 'lot' && lot && (
                         <div className="space-y-4">
-                            <div className="bg-amber-50 rounded-xl p-5">
+                            <div className="bg-amber-50 rounded-xl p-4 sm:p-5">
                                 <h3 className="font-semibold text-gray-900 mb-3">Coffee Lot Information</h3>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
@@ -1473,7 +1473,7 @@ function VoidPaymentModal({ payment, onClose, onConfirm, formatUGX }) {
                         />
                     </div>
 
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-3">
                         <button
                             onClick={onClose}
                             className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl text-gray-700 font-medium hover:bg-gray-50 transition-all"

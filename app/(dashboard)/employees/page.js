@@ -402,8 +402,8 @@ export default function EmployeesPage() {
   };
 
   const StatCard = ({ title, value, icon: Icon, color }) => (
-    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:shadow-md transition-all">
-      <div className="flex items-center justify-between">
+    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 sm:p-5 hover:shadow-md transition-all">
+      <div className="flex items-start sm:items-center justify-between gap-3">
         <div>
           <p className="text-sm text-gray-500 dark:text-gray-400">{title}</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
@@ -427,7 +427,7 @@ export default function EmployeesPage() {
           </div>
         </div>
         
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 sm:p-5 lg:p-6 text-center">
           <AlertCircle size={48} className="mx-auto text-red-500 mb-3" />
           <h3 className="text-lg font-semibold text-red-800 dark:text-red-200 mb-2">Access Error</h3>
           <p className="text-red-600 dark:text-red-300 mb-4">{error}</p>
@@ -459,14 +459,14 @@ export default function EmployeesPage() {
           <button
             onClick={handleExport}
             disabled={filteredEmployees.length === 0}
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Download size={18} />
             <span>Export CSV</span>
           </button>
           <button
             onClick={fetchEmployees}
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
           >
             <RefreshCw size={18} />
             <span>Refresh</span>
@@ -540,7 +540,7 @@ export default function EmployeesPage() {
 
       {/* Employees Table */}
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto responsive-table">
           <table className="w-full">
             <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-700">
               <tr>
@@ -580,7 +580,7 @@ export default function EmployeesPage() {
                 filteredEmployees.map((employee) => (
                   <tr key={employee.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
                     <td className="px-5 py-3">
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 flex-wrap">
                         {employee.avatar_url ? (
                           <img 
                             src={employee.avatar_url} 
@@ -791,7 +791,7 @@ function EmployeeModal({ employee, onClose, onSubmit, processing, departments })
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 lg:p-6">
           {activeTab === 'basic' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="md:col-span-2">

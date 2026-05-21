@@ -335,10 +335,10 @@ export default function ProfilePage() {
     
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 lg:py-8">
                 {/* Header */}
                 <div className="mb-8 animate-in slide-in-from-top duration-500">
-                    <div className="flex items-center justify-between flex-wrap gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
                             <div className="flex items-center gap-3 mb-2">
                                 <div className="p-3 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl shadow-lg">
@@ -355,17 +355,17 @@ export default function ProfilePage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap gap-3">
                             <button
                                 onClick={() => setShowSettings(!showSettings)}
-                                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all"
                             >
                                 <Settings size={16} />
                                 Settings
                             </button>
                             <button
                                 onClick={handleSignOut}
-                                className="flex items-center gap-2 px-4 py-2 bg-red-50 border border-red-200 rounded-xl text-sm font-medium text-red-600 hover:bg-red-100 transition-all"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-red-50 border border-red-200 rounded-xl text-sm font-medium text-red-600 hover:bg-red-100 transition-all"
                             >
                                 <LogOut size={16} />
                                 Sign Out
@@ -457,7 +457,7 @@ export default function ProfilePage() {
                     <div className="lg:col-span-2 space-y-6">
                         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                             <div className="p-6 border-b border-gray-100">
-                                <div className="flex items-center justify-between">
+                                <div className="flex items-start sm:items-center justify-between gap-3">
                                     <div>
                                         <h2 className="text-lg font-semibold text-gray-900">Profile Information</h2>
                                         <p className="text-sm text-gray-500 mt-1">Update your personal information</p>
@@ -577,7 +577,7 @@ export default function ProfilePage() {
                         {/* Recent Activity */}
                         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                             <div className="p-6 border-b border-gray-100">
-                                <div className="flex items-center justify-between">
+                                <div className="flex items-start sm:items-center justify-between gap-3">
                                     <div>
                                         <h2 className="text-lg font-semibold text-gray-900">Recent Activity</h2>
                                         <p className="text-sm text-gray-500 mt-1">Your recent sales and transactions</p>
@@ -603,8 +603,8 @@ export default function ProfilePage() {
                                 ) : (
                                     balanceHistory.slice(0, showBalanceHistory ? undefined : 5).map((activity) => (
                                         <div key={activity.id} className="p-4 hover:bg-gray-50 transition-all">
-                                            <div className="flex items-center justify-between">
-                                                <div className="flex items-center gap-3">
+                                            <div className="flex items-start sm:items-center justify-between gap-3">
+                                                <div className="flex items-center gap-3 flex-wrap">
                                                     <div className={`p-2 rounded-xl ${
                                                         activity.type === 'sale' ? 'bg-emerald-100' : 'bg-blue-100'
                                                     }`}>
@@ -692,7 +692,7 @@ export default function ProfilePage() {
                         </div>
                         
                         {/* Quick Stats */}
-                        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 lg:p-6">
                             <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
                                 <BarChart3 size={16} className="text-emerald-500" />
                                 Quick Statistics
@@ -717,7 +717,7 @@ export default function ProfilePage() {
                         </div>
                         
                         {/* User ID Card */}
-                        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 lg:p-6">
                             <h3 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
                                 <Key size={16} className="text-emerald-500" />
                                 User Information

@@ -300,8 +300,8 @@ export default function SalariesPage() {
   });
 
   const StatCard = ({ title, value, icon: Icon, color, subtitle, trend }) => (
-    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 hover:shadow-md transition-all">
-      <div className="flex items-center justify-between">
+    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 sm:p-5 hover:shadow-md transition-all">
+      <div className="flex items-start sm:items-center justify-between gap-3">
         <div>
           <p className="text-sm text-gray-500 dark:text-gray-400">{title}</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white mt-1">
@@ -333,7 +333,7 @@ export default function SalariesPage() {
         <div className="flex gap-2">
           <button
             onClick={fetchPayments}
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             title="Refresh"
           >
             <RefreshCw size={18} />
@@ -342,7 +342,7 @@ export default function SalariesPage() {
           <button
             onClick={handleExportPayments}
             disabled={payments.length === 0}
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Download size={18} />
             <span>Export</span>
@@ -382,7 +382,7 @@ export default function SalariesPage() {
       {/* Month Selector & Filters */}
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <div className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg">
               <Calendar size={18} className="text-emerald-600" />
               <input
@@ -428,7 +428,7 @@ export default function SalariesPage() {
         {/* Pending Payments Section */}
         <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
           <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-emerald-50 to-transparent dark:from-emerald-900/20">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                   <Zap size={16} className="text-emerald-600" />
@@ -451,8 +451,8 @@ export default function SalariesPage() {
             ) : (
               filteredEmployees.map((employee) => (
                 <div key={employee.id} className="p-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                  <div className="flex items-start sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-amber-500 rounded-xl flex items-center justify-center text-white font-semibold shadow-sm">
                         {employee.name?.[0]?.toUpperCase() || 'U'}
                       </div>
@@ -482,7 +482,7 @@ export default function SalariesPage() {
         {/* Payment History Section */}
         <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
           <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-blue-50 to-transparent dark:from-blue-900/20">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                   <History size={16} className="text-blue-600" />
@@ -517,7 +517,7 @@ export default function SalariesPage() {
               {filteredPayments.map((payment) => (
                 <div key={payment.id} className="p-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center text-white font-semibold">
                         {payment.employee_name?.[0]?.toUpperCase() || 'U'}
                       </div>
@@ -640,7 +640,7 @@ function PaymentModal({ employee, month, onClose, onSubmit, processing, formatMo
         <div className="p-6 space-y-5">
           {/* Employee Info */}
           <div className="bg-gradient-to-r from-emerald-50 to-emerald-100 dark:from-emerald-900/20 dark:to-emerald-900/10 rounded-xl p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-amber-500 rounded-xl flex items-center justify-center text-white text-lg font-bold">
                 {employee.name?.[0]?.toUpperCase()}
               </div>

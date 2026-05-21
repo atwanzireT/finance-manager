@@ -281,7 +281,7 @@ export default function AnalyticsPage() {
   };
 
   const StatCard = ({ title, value, trend, icon: Icon, color }) => (
-    <div className="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-shadow">
+    <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 hover:shadow-md transition-shadow">
       <div className="flex items-center justify-between mb-3">
         <div className={`w-10 h-10 ${color} rounded-xl flex items-center justify-center`}>
           <Icon size={20} className="text-white" />
@@ -333,8 +333,8 @@ export default function AnalyticsPage() {
 
       {/* Period Selector */}
       <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6">
-        <div className="flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-3 flex-wrap">
             <Calendar size={18} className="text-gray-400" />
             <div className="flex gap-2">
               {['month', 'quarter', 'year'].map((period) => (
@@ -353,7 +353,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(parseInt(e.target.value))}
@@ -386,7 +386,7 @@ export default function AnalyticsPage() {
       ) : (
         <>
           {/* Stats Overview */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
             <StatCard
               title="Total Revenue"
               value={formatCurrency(analytics.overview.totalRevenue)}
@@ -420,7 +420,7 @@ export default function AnalyticsPage() {
           {/* Charts Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* Revenue Trends */}
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-semibold text-gray-900">Revenue Trends</h3>
@@ -441,7 +441,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Coffee Sales Volume */}
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-semibold text-gray-900">Coffee Sales Volume</h3>
@@ -463,7 +463,7 @@ export default function AnalyticsPage() {
           {/* Second Row - Additional Metrics */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* Top Customers */}
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
               <h3 className="font-semibold text-gray-900 mb-4">Top Customers</h3>
               <div className="space-y-3">
                 {analytics.coffee.topCustomers.map((customer, idx) => (
@@ -482,7 +482,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Top Coffee Types */}
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
               <h3 className="font-semibold text-gray-900 mb-4">Top Coffee Types</h3>
               <div className="space-y-3">
                 {analytics.inventory.topProducts.map((product, idx) => (
@@ -504,7 +504,7 @@ export default function AnalyticsPage() {
           {/* Key Metrics Section */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Performance Metrics */}
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
               <h3 className="font-semibold text-gray-900 mb-4">Performance Metrics</h3>
               <div className="space-y-4">
                 <div>
@@ -540,7 +540,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Recent Insights */}
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
               <h3 className="font-semibold text-gray-900 mb-4">Recent Insights</h3>
               <div className="space-y-3">
                 {[
@@ -568,7 +568,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Quick Stats */}
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
               <h3 className="font-semibold text-gray-900 mb-4">Quick Stats</h3>
               <div className="space-y-3">
                 <div className="flex items-center justify-between p-2 border-b border-gray-100">

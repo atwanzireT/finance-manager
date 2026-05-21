@@ -544,11 +544,11 @@ export default function RequisitionsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-screen modern-page-shell">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-6 lg:py-8">
         {/* Header Section */}
         <div className="mb-8">
-          <div className="flex items-center justify-between flex-wrap gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-3 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl shadow-lg shadow-emerald-200">
@@ -566,7 +566,7 @@ export default function RequisitionsPage() {
               </div>
             </div>
             
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <div className="flex bg-slate-100 rounded-xl p-1">
                 <button
                   onClick={() => setViewMode('table')}
@@ -585,7 +585,7 @@ export default function RequisitionsPage() {
               {isFinanceRole(userRole) && (
                 <button
                   onClick={() => setShowRequestModal(true)}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-xl text-sm font-medium hover:from-emerald-700 hover:to-emerald-800 transition-all shadow-md hover:shadow-lg"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-xl text-sm font-medium hover:from-emerald-700 hover:to-emerald-800 transition-all shadow-md hover:shadow-lg"
                 >
                   <Plus className="w-4 h-4" />
                   Add Stamped Requisition
@@ -595,7 +595,7 @@ export default function RequisitionsPage() {
           </div>
 
           <div className="mt-4 p-4 bg-gradient-to-r from-emerald-50 to-emerald-100/50 rounded-xl border border-emerald-200">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               <UserCircle className="w-8 h-8 text-emerald-600" />
               <div>
                 <p className="text-sm font-medium text-emerald-800">
@@ -612,9 +612,9 @@ export default function RequisitionsPage() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-            <div className="flex items-center justify-between">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Requisitions</p>
                 <p className="text-3xl font-bold text-slate-800 mt-2">{stats.total}</p>
@@ -629,8 +629,8 @@ export default function RequisitionsPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-            <div className="flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending Payment</p>
                 <p className="text-3xl font-bold text-orange-600 mt-2">{stats.document_uploaded}</p>
@@ -644,8 +644,8 @@ export default function RequisitionsPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-            <div className="flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Payment Processed</p>
                 <p className="text-3xl font-bold text-purple-600 mt-2">{stats.payment_processed}</p>
@@ -659,8 +659,8 @@ export default function RequisitionsPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl shadow-lg p-5">
-            <div className="flex items-center justify-between">
+          <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl shadow-lg p-4 sm:p-5">
+            <div className="flex items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold text-emerald-100 uppercase tracking-wider">Completed</p>
                 <p className="text-3xl font-bold text-white mt-2">{stats.completed}</p>
@@ -720,7 +720,7 @@ export default function RequisitionsPage() {
               </select>
             </div>
 
-            <div className="relative flex-1 max-w-md">
+            <div className="relative w-full sm:flex-1 sm:max-w-md">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
@@ -797,7 +797,7 @@ export default function RequisitionsPage() {
 function TableView({ filteredRequests, loading, getStatusBadge, getPriorityConfig, setSelectedRequest, setShowDetailsModal, canUpdatePayment, canMarkCompleted, isFinanceRole, userRole }) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto responsive-table">
         <table className="w-full">
           <thead>
             <tr className="bg-gradient-to-r from-slate-50 to-slate-100 border-b border-slate-200">
@@ -1123,7 +1123,7 @@ function RequisitionModal({ onClose, onSubmit, processing, userName, userPositio
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <div className="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl">
               <Stamp className="w-5 h-5 text-white" />
             </div>
@@ -1159,7 +1159,7 @@ function RequisitionModal({ onClose, onSubmit, processing, userName, userPositio
         <div className="p-6 space-y-5">
           {currentStep === 1 && (
             <div className="space-y-4">
-              <div className="border-2 border-dashed border-emerald-200 rounded-xl p-6 bg-emerald-50/30">
+              <div className="border-2 border-dashed border-emerald-200 rounded-xl p-4 sm:p-5 lg:p-6 bg-emerald-50/30">
                 <label className="block text-sm font-medium text-slate-700 mb-3">Stamped Requisition Document *</label>
                 {!stampedDocument ? (
                   <div className="text-center">
@@ -1183,7 +1183,7 @@ function RequisitionModal({ onClose, onSubmit, processing, userName, userPositio
                   </div>
                 ) : (
                   <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-emerald-200">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <File className="w-5 h-5 text-emerald-600" />
                       <div>
                         <p className="text-sm font-medium text-slate-800">{stampedDocument.name}</p>
@@ -1575,7 +1575,7 @@ function PaymentDetailsModal({ request, onClose, onUpdatePayment, processing }) 
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <div className="p-2 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl">
               <CreditCard className="w-5 h-5 text-white" />
             </div>
@@ -1792,7 +1792,7 @@ function AddReceiptsModal({ request, onClose, onAddReceipts, processing, setProc
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl max-w-2xl w-full shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="border-b border-slate-100 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <div className="p-2 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl">
               <Receipt className="w-5 h-5 text-white" />
             </div>
@@ -1816,7 +1816,7 @@ function AddReceiptsModal({ request, onClose, onAddReceipts, processing, setProc
             </div>
           </div>
 
-          <div className="border-2 border-dashed border-blue-200 rounded-xl p-6 bg-blue-50/30">
+          <div className="border-2 border-dashed border-blue-200 rounded-xl p-4 sm:p-5 lg:p-6 bg-blue-50/30">
             <div className="text-center">
               <Upload className="w-12 h-12 mx-auto text-blue-400 mb-3" />
               <p className="text-sm text-slate-600 mb-2">Upload receipts, invoices, or proof of payment</p>
@@ -1842,7 +1842,7 @@ function AddReceiptsModal({ request, onClose, onAddReceipts, processing, setProc
               <div className="max-h-60 overflow-y-auto space-y-2">
                 {receipts.map((receipt, index) => (
                   <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-blue-200">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <File className="w-5 h-5 text-blue-600" />
                       <div>
                         <p className="text-sm font-medium text-slate-800">{receipt.name}</p>
@@ -1917,7 +1917,7 @@ function DetailsModal({ request, onClose, userRole, isFinanceRole, canUpdatePaym
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
       <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <div className="p-2 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl">
               <FileText className="w-5 h-5 text-white" />
             </div>
@@ -2145,7 +2145,7 @@ function DetailsModal({ request, onClose, userRole, isFinanceRole, canUpdatePaym
                         onClick={() => downloadDocument(receipt.url, receipt.name)}
                         className="w-full flex items-center justify-between p-3 bg-white rounded-lg border border-slate-200 hover:border-emerald-300 transition-all group"
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 flex-wrap">
                           <File className="w-5 h-5 text-emerald-600" />
                           <div className="text-left">
                             <span className="text-sm text-slate-700">{receipt.name}</span>
@@ -2169,7 +2169,7 @@ function DetailsModal({ request, onClose, userRole, isFinanceRole, canUpdatePaym
                     onClick={() => downloadDocument(request.stamped_document_url, request.stamped_document_name)}
                     className="w-full flex items-center justify-between p-3 bg-white rounded-lg border border-slate-200 hover:border-emerald-300 transition-all group"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <File className="w-5 h-5 text-emerald-600" />
                       <span className="text-sm text-slate-700">{request.stamped_document_name || 'Download Document'}</span>
                     </div>
